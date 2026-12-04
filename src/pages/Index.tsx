@@ -1,22 +1,17 @@
 import { useState, useEffect, useRef } from "react";
 import { Github, Linkedin, Mail, Clock, DollarSign, Menu, X, MapPin, Phone, ChevronLeft, ChevronRight } from "lucide-react";
-import { AboutSidebar } from "@/components/AboutSidebar";
-import { NewsWidget } from "@/components/NewsWidget";
-import { Separator } from "@/components/ui/separator";
 import { saveContactMessage } from '@/firebase/services';
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { useQuery } from "@tanstack/react-query";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Index = () => {
   const [time, setTime] = useState(new Date());
-  const [exchangeRate, setExchangeRate] = useState<number | null>(null);
-  const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
-  // Welcome animation state
-  const [showWelcome, setShowWelcome] = useState(true);
-  const [welcomePhase, setWelcomePhase] = useState(0);
-  const [showEnterButton, setShowEnterButton] = useState(false);
-  const [loadingProgress, setLoadingProgress] = useState(0);
 
   // Add this state at the top of your component
   const [bgImageLoaded, setBgImageLoaded] = useState(false);
@@ -41,62 +36,6 @@ const Index = () => {
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const projectCarouselRef = useRef<HTMLDivElement>(null);
 
-  // Simulate loading progress
-  useEffect(() => {
-    let animationFrame: number;
-    let startTime: number | null = null;
-    const duration = 2000; // 2 seconds to complete
-    
-    const animateProgress = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-      const progress = Math.min(elapsed / duration * 100, 100);
-      
-      setLoadingProgress(progress);
-      
-      if (progress < 100) {
-        animationFrame = requestAnimationFrame(animateProgress);
-      }
-    };
-    
-    animationFrame = requestAnimationFrame(animateProgress);
-    
-    return () => {
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-      }
-    };
-  }, []);
-
-  // Update the welcome animation sequence
-  useEffect(() => {
-    // Phase 0: Initial delay
-    const phase0 = setTimeout(() => {
-      setWelcomePhase(1); // Show "Welcome"
-    }, 300);
-    
-    // Phase 1: Show "Welcome"
-    const phase1 = setTimeout(() => {
-      setWelcomePhase(2); // Show "to my world"
-    }, 800);
-    
-    // Phase 2: Show full message and start loading
-    const phase2 = setTimeout(() => {
-      setWelcomePhase(3); // Start loading animation
-    }, 1500);
-    
-    // Phase 3: Show enter button when loading is complete
-    const phase3 = setTimeout(() => {
-      setShowEnterButton(true); // Show enter button
-    }, 2500);
-    
-    return () => {
-      clearTimeout(phase0);
-      clearTimeout(phase1);
-      clearTimeout(phase2);
-      clearTimeout(phase3);
-    };
-  }, []);
 
   // Update clock every second
   useEffect(() => {
@@ -104,30 +43,18 @@ const Index = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Fetch exchange rate
-  useEffect(() => {
-    const fetchExchangeRate = async () => {
-      try {
-        setLoading(true);
-        // Using a free API for exchange rates
-        const response = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
-        const data = await response.json();
-        // NGN to USD rate (inverted to get USD to NGN)
-        const usdToNgn = data.rates.NGN;
-        setExchangeRate(usdToNgn);
-      } catch (error) {
-        console.error('Error fetching exchange rate:', error);
-        setExchangeRate(1500); // Fallback value if API fails
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchExchangeRate();
-    // Refresh exchange rate every hour
-    const rateTimer = setInterval(fetchExchangeRate, 3600000);
-    return () => clearInterval(rateTimer);
-  }, []);
+  // Exchange rate via React Query — cached for 1 hour, refetched in the background
+  const { data: exchangeRate, isLoading: rateLoading } = useQuery({
+    queryKey: ["usd-ngn-rate"],
+    queryFn: async () => {
+      const response = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+      const data = await response.json();
+      return data.rates.NGN as number;
+    },
+    staleTime: 3600000,
+    initialData: 1500,
+  });
+  const loading = rateLoading && !exchangeRate;
 
   // Track active section based on scroll position
   useEffect(() => {
@@ -197,16 +124,16 @@ const Index = () => {
     setMobileMenuOpen(false);
   };
 
-  // Function to handle entering the site
-  const enterSite = () => {
-    // Add a quick fade-out animation
-    document.querySelector('.welcome-screen')?.classList.add('fade-out');
-    
-    // Then hide the welcome screen
-    setTimeout(() => {
-      setShowWelcome(false);
-    }, 500);
-  };
+  // GSAP scroll reveals — sections fade and rise in as you scroll to them
+  useGSAP(() => {
+    gsap.from(".hero-anim", { y: 30, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" });
+    gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
+      gsap.from(el, {
+        y: 40, opacity: 0, duration: 0.8, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 85%" },
+      });
+    });
+  });
 
   // Add this function inside your component
   const handleBgImageLoad = () => {
@@ -296,6 +223,22 @@ const Index = () => {
     },
     {
       id: 8,
+      title: "Diet Prep",
+      description: "Meal-planning web app (MERN stack) — React frontend with a Node.js/Express API and MongoDB.",
+      image: "/assets/projects/project-3.jpg",
+      url: "https://github.com/Adesanya221/Dietprep",
+      technologies: ["React", "Node.js", "Express", "MongoDB"]
+    },
+    {
+      id: 9,
+      title: "Ayoglow",
+      description: "E-commerce website built for a client, with product listings and checkout.",
+      image: "/assets/projects/project-1.jpg",
+      url: "https://github.com/Adesanya221/ayoglow-web-starter",
+      technologies: ["React", "TypeScript", "Tailwind CSS"]
+    },
+    {
+      id: 10,
       title: "Snake Game",
       description: "A simple snake game built with Vite, Tailwind CSS, and React.",
       image: "/assets/projects/project-2.jpg",
@@ -304,20 +247,39 @@ const Index = () => {
     }
   ];
 
-  // Update your skillsData array with the correct icon paths
+  // Skills — straight from Fisayo's CV (Dec 2026, CV v3).
+  // Levels are self-assessed; adjust them if any feel off.
   const skillsData = [
     {
       name: "React",
-      level: 85,
+      level: 90,
       color: "#61DAFB",
       icon: "/assets/logos/react-logo.svg",
-      description: "Building modern, responsive user interfaces with React and its ecosystem",
+      description: "Building modern, responsive user interfaces — the core of most of my shipped projects",
       experience: "3+ years",
       projects: 12
     },
     {
+      name: "JavaScript",
+      level: 88,
+      color: "#F7DF1E",
+      icon: "/assets/logos/javascript-logo.svg",
+      description: "Building interactive web applications with vanilla JavaScript and modern ES6+",
+      experience: "4+ years",
+      projects: 15
+    },
+    {
+      name: "Next.js",
+      level: 85,
+      color: "#FFFFFF",
+      icon: "/placeholder.svg",
+      description: "Full-stack apps with Next.js — including ApplyLoop, a multi-vendor marketplace",
+      experience: "2+ years",
+      projects: 6
+    },
+    {
       name: "TypeScript",
-      level: 90,
+      level: 85,
       color: "#3178C6",
       icon: "/assets/logos/typescript-logo.svg",
       description: "Developing type-safe applications with enhanced developer experience",
@@ -325,31 +287,13 @@ const Index = () => {
       projects: 8
     },
     {
-      name: "Node.js",
-      level: 75,
-      color: "#339933",
-      icon: "/assets/logos/nodejs-logo.svg",
-      description: "Creating server-side applications and RESTful APIs",
+      name: "WordPress",
+      level: 85,
+      color: "#21759B",
+      icon: "/placeholder.svg",
+      description: "Themes, plugins, Elementor and WooCommerce — including the NGX Banks Stock Ticker plugin",
       experience: "2+ years",
-      projects: 6
-    },
-    {
-      name: "Tailwind CSS",
-      level: 80,
-      color: "#06B6D4",
-      icon: "/assets/logos/tailwind-logo.svg",
-      description: "Crafting beautiful, responsive designs with utility-first CSS",
-      experience: "1+ year",
-      projects: 10
-    },
-    {
-      name: "JavaScript",
-      level: 88,
-      color: "#F7DF1E",
-      icon: "/assets/logos/javascript-logo.svg",
-      description: "Building interactive web applications with vanilla JavaScript",
-      experience: "4+ years",
-      projects: 15
+      projects: 8
     },
     {
       name: "HTML/CSS",
@@ -361,22 +305,85 @@ const Index = () => {
       projects: 20
     },
     {
+      name: "Tailwind CSS",
+      level: 80,
+      color: "#06B6D4",
+      icon: "/assets/logos/tailwind-logo.svg",
+      description: "Crafting beautiful, responsive designs with utility-first CSS",
+      experience: "2+ years",
+      projects: 10
+    },
+    {
+      name: "Node.js",
+      level: 75,
+      color: "#339933",
+      icon: "/assets/logos/nodejs-logo.svg",
+      description: "Creating server-side applications and RESTful APIs with Express",
+      experience: "2+ years",
+      projects: 6
+    },
+    {
       name: "Python",
-      level: 70,
+      level: 75,
       color: "#3776AB",
       icon: "/placeholder.svg",
-      description: "Building AI and data projects — including a maize leaf disease detection model with TensorFlow and OpenCV",
+      description: "AI and automation — maize disease detection with TensorFlow/OpenCV, and the Naija Torch news pipeline",
       experience: "2+ years",
       projects: 4
     },
     {
-      name: "SQL",
+      name: "Supabase",
+      level: 75,
+      color: "#3ECF8E",
+      icon: "/placeholder.svg",
+      description: "Databases, auth and storage for production apps like Naija Torch and Shake Autos",
+      experience: "1+ year",
+      projects: 4
+    },
+    {
+      name: "MongoDB",
+      level: 70,
+      color: "#47A248",
+      icon: "/placeholder.svg",
+      description: "NoSQL data modelling for MERN apps such as Diet Prep",
+      experience: "2+ years",
+      projects: 3
+    },
+    {
+      name: "Git & GitHub",
+      level: 85,
+      color: "#F05033",
+      icon: "/placeholder.svg",
+      description: "Version control, branches and pull requests across all my projects",
+      experience: "4+ years",
+      projects: 20
+    },
+    {
+      name: "PHP",
+      level: 70,
+      color: "#777BB4",
+      icon: "/placeholder.svg",
+      description: "WordPress plugin and theme development in PHP",
+      experience: "2+ years",
+      projects: 4
+    },
+    {
+      name: "SQL / T-SQL",
       level: 65,
       color: "#336791",
       icon: "/placeholder.svg",
       description: "Designing databases and writing queries for web applications",
       experience: "2+ years",
       projects: 3
+    },
+    {
+      name: "SEO & AI Automation",
+      level: 75,
+      color: "#FF6B35",
+      icon: "/placeholder.svg",
+      description: "SEO, AI workflows and automation — including the automated Naija Torch news pipeline",
+      experience: "2+ years",
+      projects: 5
     }
   ];
 
@@ -431,19 +438,17 @@ const Index = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFormStatus({ loading: true, success: null, error: null });
-    
-    try {
-      const result = await saveContactMessage(formData);
-      
-      if (result.success) {
-        setFormStatus({ loading: false, success: "Message sent successfully!", error: null });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        setFormStatus({ loading: false, success: null, error: "Failed to send message. Please try again." });
-      }
-    } catch (error) {
-      setFormStatus({ loading: false, success: null, error: "An unexpected error occurred." });
-    }
+
+    // Save a copy to Firestore first (best effort — the email is the delivery)
+    try { await saveContactMessage(formData); } catch (error) { console.error("Error saving message: ", error); }
+
+    // Then open the visitor's own email app with a pre-addressed message to Fisayo,
+    // so the message actually reaches his inbox instead of sitting in a database.
+    const subject = encodeURIComponent(formData.subject || `Portfolio enquiry from ${formData.name}`);
+    const body = encodeURIComponent(`Hi Fisayo,\n\n${formData.message}\n\n— ${formData.name} (${formData.email})`);
+    window.location.href = `mailto:adesanyafisayo112@gmail.com?subject=${subject}&body=${body}`;
+    setFormStatus({ loading: false, success: "Opening your email app — your message is addressed to adesanyafisayo112@gmail.com. Just press send.", error: null });
+    setFormData({ name: '', email: '', subject: '', message: '' });
   };
 
   // Add these functions for the project carousel
@@ -463,94 +468,6 @@ const Index = () => {
     
     return () => clearInterval(interval);
   }, []);
-
-  if (showWelcome) {
-    return (
-      <div className="welcome-screen">
-        {/* Particle Background */}
-        <div className="particles">
-          {[...Array(20)].map((_, i) => (
-            <div 
-              key={i}
-              className="particle"
-              style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                width: `${Math.random() * 10 + 2}px`,
-                height: `${Math.random() * 10 + 2}px`,
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${Math.random() * 10 + 10}s`
-              }}
-            />
-          ))}
-        </div>
-        
-        <div className="welcome-content">
-          <div className={`welcome-text ${welcomePhase >= 1 ? 'active' : ''}`}>
-            Welcome
-          </div>
-          <div className={`welcome-subtext ${welcomePhase >= 2 ? 'active' : ''}`}>
-            to my world
-          </div>
-          
-          {/* Loading Animation */}
-          <div className={`loading-container ${welcomePhase >= 3 ? 'active' : ''}`}>
-            <div className="loading-text">Loading portfolio...</div>
-            <div className="progress-container">
-              <div 
-                className="progress-bar" 
-                style={{ width: `${loadingProgress}%` }}
-              ></div>
-            </div>
-            <div className="loading-percentage">{Math.round(loadingProgress)}%</div>
-            
-            {/* Loading Icons */}
-            <div className="loading-icons">
-              <div className="loading-icon html">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M5.08 0L4.632 5.11H19.343L19.099 7.694H4.388L3.94 12.803H18.651L18.162 17.391L12.005 19.01L5.848 17.391L6.215 13.85H1.106L0 22.01L12.005 24L24 22.01L20.154 0H5.08Z" fill="#E44D26"/>
-                </svg>
-              </div>
-              <div className="loading-icon css">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M4.192 0L3.734 5.11H19.877L19.619 7.694H3.476L3.018 12.803H19.161L18.642 17.391L11.999 19.01L5.356 17.391L5.739 13.85H0.63L0 22.01L11.999 24L24 22.01L20.154 0H4.192Z" fill="#1572B6"/>
-                </svg>
-              </div>
-              <div className="loading-icon js">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0 0H24V24H0V0Z" fill="#F7DF1E"/>
-                  <path d="M6.421 20.177L8.337 19.018C8.743 19.744 9.113 20.354 9.977 20.354C10.804 20.354 11.322 20.015 11.322 18.82V11.089H13.692V18.858C13.692 21.323 12.223 22.442 10.058 22.442C8.115 22.442 6.977 21.474 6.421 20.177Z" fill="black"/>
-                  <path d="M14.912 19.906L16.828 18.82C17.382 19.744 18.097 20.392 19.209 20.392C20.147 20.392 20.775 19.906 20.775 19.259C20.775 18.482 20.147 18.183 19.061 17.685L18.468 17.422C16.791 16.673 15.688 15.738 15.688 13.829C15.688 12.072 16.976 10.747 19.098 10.747C20.664 10.747 21.787 11.282 22.601 12.709L20.775 13.868C20.332 13.05 19.87 12.748 19.098 12.748C18.319 12.748 17.845 13.235 17.845 13.868C17.845 14.644 18.319 14.944 19.32 15.404L19.913 15.664C21.861 16.561 22.964 17.459 22.964 19.409C22.964 21.512 21.342 22.442 19.246 22.442C17.197 22.442 15.725 21.587 14.912 19.906Z" fill="black"/>
-                </svg>
-              </div>
-              <div className="loading-icon react">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 13.992C13.0979 13.992 13.992 13.0979 13.992 12C13.992 10.9021 13.0979 10.008 12 10.008C10.9021 10.008 10.008 10.9021 10.008 12C10.008 13.0979 10.9021 13.992 12 13.992Z" fill="#61DAFB"/>
-                  <path d="M12 16.992C18.075 16.992 23.004 14.742 23.004 12C23.004 9.258 18.075 7.008 12 7.008C5.925 7.008 0.996 9.258 0.996 12C0.996 14.742 5.925 16.992 12 16.992Z" stroke="#61DAFB" strokeWidth="1.5"/>
-                  <path d="M8.634 14.496C11.67 19.586 15.459 22.496 17.496 21.258C19.533 20.02 18.87 15.359 15.834 10.27C12.798 5.18 9.009 2.27 6.972 3.508C4.935 4.746 5.598 9.407 8.634 14.496Z" stroke="#61DAFB" strokeWidth="1.5"/>
-                  <path d="M8.634 9.504C5.598 14.593 4.935 19.254 6.972 20.492C9.009 21.73 12.798 18.82 15.834 13.73C18.87 8.641 19.533 3.98 17.496 2.742C15.459 1.504 11.67 4.414 8.634 9.504Z" stroke="#61DAFB" strokeWidth="1.5"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-          
-          {showEnterButton && (
-            <button 
-              onClick={enterSite}
-              className="enter-button"
-              aria-label="Enter site"
-            >
-              <span>Enter Portfolio</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="enter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14"></path>
-                <path d="M12 5l7 7-7 7"></path>
-              </svg>
-            </button>
-          )}
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className={`min-h-screen bg-[#121212] text-white main-content ${bgImageLoaded ? 'loaded' : ''}`}>
@@ -689,20 +606,20 @@ const Index = () => {
         
         {/* Content (on top of background) */}
         <div className="max-w-6xl mx-auto w-full relative z-20">
-          <h2 className="text-sm md:text-base text-gray-300 mb-2 animate-fadeIn">Hello,</h2>
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 animate-slideInFromLeft">
+          <h2 className="text-sm md:text-base text-gray-300 mb-2 hero-anim">Hello,</h2>
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 hero-anim">
             I'm <span className="text-blue-400">OLUWAFISAYOMI ADESANYA.</span>
           </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-2xl mb-8 animate-slideInFromRight">
+          <p className="text-gray-300 text-lg md:text-xl max-w-2xl mb-8 hero-anim">
             Full-Stack Developer
           </p>
           
           {/* Dynamic Date Display */}
-          <div className="bg-[#252525]/80 backdrop-blur-sm inline-block px-4 py-2 rounded-lg mb-8 animate-fadeIn animation-delay-300">
+          <div className="bg-[#252525]/80 backdrop-blur-sm inline-block px-4 py-2 rounded-lg mb-8 hero-anim animation-delay-300">
             <p className="text-gray-300">{formattedDate}</p>
           </div>
           
-          <div className="animate-fadeIn animation-delay-500">
+          <div className="hero-anim animation-delay-500">
             <a href="#about" 
                onClick={(e) => {
                  e.preventDefault();
@@ -719,7 +636,7 @@ const Index = () => {
       </section>
 
       {/* Live Exchange Rate Card */}
-      <section className="py-8 px-6">
+      <section className="py-8 px-6 reveal">
         <div className="max-w-6xl mx-auto">
           <div className="bg-[#252525] p-6 rounded-xl shadow-lg">
             <h2 className="text-2xl font-bold mb-4 flex items-center">
@@ -759,7 +676,7 @@ const Index = () => {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-16 md:py-20 px-6 bg-[#1a1a1a]">
+      <section id="about" className="py-16 md:py-20 px-6 bg-[#1a1a1a] reveal">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="text-sm md:text-base text-gray-400 mb-2">About</h2>
@@ -783,10 +700,12 @@ const Index = () => {
             <div className="md:col-span-1 space-y-6 md:space-y-8">
               <div>
                 <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Profile</h3>
+                <p className="text-sm md:text-base text-gray-300 mb-4">Full-stack web developer and technology lead with a BSc in Computer Science (Second Class Upper, CGPA 3.64/5.0). Founder of Ignis Tech, where I teach 100+ virtual trainees, and Founder & Developer of Naija Torch, a Nigerian digital news platform I built and run. I ship production web applications in React, Next.js, Node.js/Express and WordPress — from multi-vendor e-commerce to a news automation pipeline — and I support them in production.</p>
                 <ul className="space-y-2 text-sm md:text-base">
                   <li><strong>Fullname:</strong> ADESANYA OLUWAFISAYOMI IGNATIUS</li>
                   <li><strong>Job:</strong> Full-Stack Developer</li>
                   <li><strong>Email:</strong> Adesanyafisayo112@gmail.com</li>
+                  <li><strong>Location:</strong> Lagos, Nigeria · Available for remote work worldwide</li>
                 </ul>
               </div>
               
@@ -965,8 +884,47 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Resume / Experience Section — from Fisayo's CV (Dec 2026, CV v3) */}
+      <section id="resume" className="py-16 md:py-20 px-6 reveal">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-sm md:text-base text-gray-400 mb-2">Resume</h2>
+            <h1 className="text-2xl md:text-4xl font-bold">Experience & Education</h1>
+            <p className="text-gray-300 mt-3 md:mt-4 text-sm md:text-base">What I have built and where I have worked — full CV available to download above.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <div className="bg-[#252525] p-6 rounded-xl">
+              <h3 className="text-xl font-bold mb-4">Work Experience</h3>
+              <ul className="space-y-4 text-sm md:text-base text-gray-300">
+                <li><strong className="text-white">Founder & Developer — Naija Torch</strong><br />Aug 2026 – Present · Built and run a Nigerian digital news platform, including an automated Python news pipeline.</li>
+                <li><strong className="text-white">Founder — Ignis Tech</strong><br />2024 – Present · Virtual tech training business, teaching 100+ trainees web development, WordPress, e-commerce, AI & automation.</li>
+                <li><strong className="text-white">IT Solutions Specialist — Euriun Technologies</strong><br />2026 – Oct 2026 · IT solutions and day-to-day technical support for business clients.</li>
+                <li><strong className="text-white">IT Intern (NYSC) — LASUSTECH</strong><br />Jun 2025 – Jul 2026 · IT support during national service; two NYSC awards (Community Development Service and Platoon President).</li>
+                <li><strong className="text-white">Software Developer (Contract) — Gremay Publishers</strong><br />Jan – Feb 2025 · Built software solutions for a publishing client.</li>
+              </ul>
+            </div>
+
+            <div className="space-y-6 md:space-y-8">
+              <div className="bg-[#252525] p-6 rounded-xl">
+                <h3 className="text-xl font-bold mb-4">Education</h3>
+                <p className="text-sm md:text-base text-gray-300"><strong className="text-white">BSc Computer Science — Olabisi Onabanjo University</strong><br />2021 – 2024 · Second Class (Honours), Upper Division — CGPA 3.64/5.0. Final-year project: Python AI model for maize disease detection, tested with 80 farmers across 80 hectares in Isiwo, Ijebu-Ode.</p>
+              </div>
+              <div className="bg-[#252525] p-6 rounded-xl">
+                <h3 className="text-xl font-bold mb-4">Certifications</h3>
+                <ul className="space-y-2 text-sm md:text-base text-gray-300">
+                  <li>IBM Front-End Developer Professional Certificate</li>
+                  <li>Full-Stack Web Development Bootcamp, Udemy (2025)</li>
+                </ul>
+                <p className="text-sm text-gray-400 mt-4">Languages: English (Fluent) · Yoruba (Native)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Portfolio Section */}
-      <section id="portfolio" className="py-16 md:py-20 px-6">
+      <section id="portfolio" className="py-16 md:py-20 px-6 reveal">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="text-sm md:text-base text-gray-400 mb-2">Portfolio</h2>
@@ -989,7 +947,7 @@ const Index = () => {
                     <img 
                       src={project.image} 
                       alt={project.title}
-                      className="project-image w-full h-full object-cover"
+                      loading="lazy" className="project-image w-full h-full object-cover"
                     />
                     <div className="project-overlay absolute inset-0 flex flex-col justify-end p-6">
                       <h3 className="text-xl font-bold mb-2 text-white">{project.title}</h3>
@@ -1054,7 +1012,7 @@ const Index = () => {
                         <img 
                           src={project.image} 
                           alt={project.title}
-                          className="carousel-image w-full h-full object-cover"
+                          loading="lazy" className="carousel-image w-full h-full object-cover"
                         />
                         <div className="carousel-overlay absolute inset-0 flex flex-col justify-end p-4 md:p-8 bg-gradient-to-t from-black/80 to-transparent">
                           <h3 className="text-xl md:text-2xl font-bold mb-2 md:mb-3 text-white">{project.title}</h3>
@@ -1098,7 +1056,7 @@ const Index = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-16 md:py-20 px-6 bg-[#1a1a1a]">
+      <section id="contact" className="py-16 md:py-20 px-6 bg-[#1a1a1a] reveal">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="text-sm md:text-base text-gray-400 mb-2">Contact</h2>
@@ -1170,6 +1128,16 @@ const Index = () => {
                 >
                   {formStatus.loading ? 'Sending...' : 'Send Message'}
                 </button>
+                {formStatus.success && (
+                  <p className="text-green-400 text-sm md:text-base" role="status">{formStatus.success}</p>
+                )}
+                {formStatus.error && (
+                  <p className="text-red-400 text-sm md:text-base" role="alert">{formStatus.error}</p>
+                )}
+                <p className="text-gray-400 text-sm">
+                  Prefer email directly? Write to me at{" "}
+                  <a href="mailto:adesanyafisayo112@gmail.com" className="text-blue-400 hover:underline">adesanyafisayo112@gmail.com</a>
+                </p>
               </form>
             </div>
             

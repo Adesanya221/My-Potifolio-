@@ -14,7 +14,14 @@ Live site: https://my-potifolio-95cf0.web.app
 ## Tech
 
 React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Firebase (Hosting,
-Firestore, Analytics).
+Firestore, Analytics). Animations use GSAP + @gsap/react with ScrollTrigger
+and Lenis smooth scrolling (same setup as the Shake Autos car site);
+the exchange rate is fetched with TanStack React Query, cached for 1 hour.
+There is no splash screen — the site loads straight into the content.
+
+The contact form saves a copy to Firestore and opens the visitor's email
+app with a message pre-addressed to adesanyafisayo112@gmail.com, so
+enquiries reach the inbox instead of sitting in a database.
 
 ## Projects featured
 

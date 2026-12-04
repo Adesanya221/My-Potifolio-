@@ -32,9 +32,8 @@ const Index = () => {
   });
   const [formStatus, setFormStatus] = useState({ loading: false, success: null, error: null });
 
-  // Add this to component state
-  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
-  const projectCarouselRef = useRef<HTMLDivElement>(null);
+  // Project catalogue, show the 6 newest first, "See More" reveals the rest
+  const [showAllProjects, setShowAllProjects] = useState(false);
 
 
   // Update clock every second
@@ -43,7 +42,7 @@ const Index = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Exchange rate via React Query — cached for 1 hour, refetched in the background
+  // Exchange rate via React Query, cached for 1 hour, refetched in the background
   const { data: exchangeRate, isLoading: rateLoading } = useQuery({
     queryKey: ["usd-ngn-rate"],
     queryFn: async () => {
@@ -99,7 +98,7 @@ const Index = () => {
   };
 
   // About me content
-  const aboutContent = "I am a full-stack developer building modern web applications with React, TypeScript, Next.js and Node.js — from multi-vendor e-commerce to a Nigerian news platform I run in production.";
+  const aboutContent = "I am a full-stack developer building modern web applications with React, TypeScript, Next.js and Node.js, from multi-vendor e-commerce to a Nigerian news platform I run in production.";
   const tools = ["React", "TypeScript", "Node.js", "Tailwind CSS"];
 
   // Format time with seconds
@@ -129,7 +128,7 @@ const Index = () => {
     setMobileMenuOpen(false);
   };
 
-  // GSAP scroll reveals — sections fade and rise in as you scroll to them
+  // GSAP scroll reveals, sections fade and rise in as you scroll to them
   useGSAP(() => {
     gsap.from(".hero-anim", { y: 30, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" });
     gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
@@ -168,15 +167,18 @@ const Index = () => {
     alert("Sorry, there was an issue downloading the CV. Please try again later or contact me directly.");
   };
 
-  // Projects — real, live work (Dec 2026). Every URL below was verified.
+  // Projects, real, live work (Dec 2026). Every URL below was verified.
+  // Ordered newest first. `year` is shown only where it is verified.
+  // Images are the current placeholders, Fisayo will supply his own images later.
   const projects = [
     {
       id: 1,
       title: "Naija Torch",
-      description: "Nigerian digital news platform I built and run — news, Trend Room discussion, Events, Listen Now audio and the Naija Torch Brief newsletter.",
+      description: "Nigerian digital news platform I built and run, news, Trend Room discussion, Events, Listen Now audio and the Naija Torch Brief newsletter.",
       image: "/assets/projects/project-1.jpg",
       url: "https://news-platform-adesanya221s-projects.vercel.app",
-      technologies: ["React", "TypeScript", "Supabase", "Python"]
+      technologies: ["React", "TypeScript", "Supabase", "Python"],
+      year: 2026
     },
     {
       id: 2,
@@ -184,26 +186,45 @@ const Index = () => {
       description: "Car marketplace for buying and selling verified cars in Nigeria, with dealer listings, search and a price filter.",
       image: "/assets/projects/project-2.jpg",
       url: "https://cars-marketplace-adesanya221s-projects.vercel.app",
-      technologies: ["TypeScript", "React", "Supabase"]
+      technologies: ["TypeScript", "React", "Supabase"],
+      year: 2026
     },
     {
       id: 3,
+      title: "Ignis Tech",
+      description: "Virtual tech training platform I founded, teaching 100+ trainees web development, WordPress, e-commerce, AI & automation and more.",
+      image: "/assets/projects/project-1.jpg",
+      url: "https://github.com/Adesanya221/Ignis_Tech",
+      technologies: ["React", "TypeScript", "Tailwind CSS"],
+      year: 2024
+    },
+    {
+      id: 4,
       title: "Maize Leaf Disease Detection",
       description: "An AI-powered web application that detects maize leaf diseases using machine learning, helping farmers identify and treat crop diseases early.",
       image: "/assets/projects/project-3.jpg",
       url: "https://github.com/Adesanya221/Maize-Leaf-disease-detection-model-using-AI",
-      technologies: ["Python", "TensorFlow", "OpenCV", "Streamlit"]
-    },
-    {
-      id: 4,
-      title: "Ignis Tech",
-      description: "Virtual tech training platform I founded — teaching 100+ trainees web development, WordPress, e-commerce, AI & automation and more.",
-      image: "/assets/projects/project-1.jpg",
-      url: "https://github.com/Adesanya221/Ignis_Tech",
-      technologies: ["React", "TypeScript", "Tailwind CSS"]
+      technologies: ["Python", "TensorFlow", "OpenCV", "Streamlit"],
+      year: 2024
     },
     {
       id: 5,
+      title: "Diet Prep",
+      description: "Meal-planning web app (MERN stack), React frontend with a Node.js/Express API and MongoDB.",
+      image: "/assets/projects/project-3.jpg",
+      url: "https://github.com/Adesanya221/Dietprep",
+      technologies: ["React", "Node.js", "Express", "MongoDB"]
+    },
+    {
+      id: 6,
+      title: "Ayoglow",
+      description: "E-commerce website built for a client, with product listings and checkout.",
+      image: "/assets/projects/project-1.jpg",
+      url: "https://github.com/Adesanya221/ayoglow-web-starter",
+      technologies: ["React", "TypeScript", "Tailwind CSS"]
+    },
+    {
+      id: 7,
       title: "CITIZEN APP",
       description: "A web application that gives live updates of the current situation in the country, with real-time data and interactive maps.",
       image: "/assets/projects/project-2.jpg",
@@ -211,7 +232,7 @@ const Index = () => {
       technologies: ["React", "Node.js", "Firebase"]
     },
     {
-      id: 6,
+      id: 8,
       title: "Crypto Dashboard",
       description: "An interactive cryptocurrency dashboard with real-time price tracking, charts, and portfolio management features.",
       image: "/assets/projects/project-3.jpg",
@@ -219,28 +240,12 @@ const Index = () => {
       technologies: ["React", "TypeScript", "Firebase", "Chart.js"]
     },
     {
-      id: 7,
+      id: 9,
       title: "Ogun Weather App",
       description: "A weather app that gives live updates of the current weather in Ogun State, with real-time data and interactive maps.",
       image: "/assets/projects/project-1.jpg",
       url: "http://ogun-weather-7f4b0.web.app",
       technologies: ["React", "TypeScript", "Tailwind CSS", "Firebase", "Chart.js"]
-    },
-    {
-      id: 8,
-      title: "Diet Prep",
-      description: "Meal-planning web app (MERN stack) — React frontend with a Node.js/Express API and MongoDB.",
-      image: "/assets/projects/project-3.jpg",
-      url: "https://github.com/Adesanya221/Dietprep",
-      technologies: ["React", "Node.js", "Express", "MongoDB"]
-    },
-    {
-      id: 9,
-      title: "Ayoglow",
-      description: "E-commerce website built for a client, with product listings and checkout.",
-      image: "/assets/projects/project-1.jpg",
-      url: "https://github.com/Adesanya221/ayoglow-web-starter",
-      technologies: ["React", "TypeScript", "Tailwind CSS"]
     },
     {
       id: 10,
@@ -252,7 +257,40 @@ const Index = () => {
     }
   ];
 
-  // Skills — straight from Fisayo's CV (Dec 2026, CV v3).
+  // Selected Work, Snellenberg style: the 4 newest projects as large rows.
+  // `url` is the primary link; linkLabel says whether it opens a live site or code.
+  const featuredProjects = [
+    {
+      ...projects[0],
+      role: "Design and Development",
+      yearLabel: "2026",
+      outcome: "News platform I built and run, with Trend Room discussion, Events, Listen Now audio, and a newsletter.",
+      linkLabel: "View live site"
+    },
+    {
+      ...projects[1],
+      role: "Design and Development",
+      yearLabel: "2026",
+      outcome: "Car marketplace for buying and selling verified cars in Nigeria.",
+      linkLabel: "View live site"
+    },
+    {
+      ...projects[2],
+      role: "Founder and Development",
+      yearLabel: "2024 to present",
+      outcome: "Virtual tech training platform I founded, teaching 100+ trainees.",
+      linkLabel: "View code"
+    },
+    {
+      ...projects[3],
+      role: "AI and Development",
+      yearLabel: "2024",
+      outcome: "AI model that detects maize disease, tested with 80 farmers on 80 hectares in Isiwo, Ijebu Ode.",
+      linkLabel: "View code"
+    }
+  ];
+
+  // Skills, straight from Fisayo's CV (Dec 2026, CV v3).
   // Levels are self-assessed; adjust them if any feel off.
   const skillsData = [
     {
@@ -260,7 +298,7 @@ const Index = () => {
       level: 90,
       color: "#61DAFB",
       icon: "/assets/logos/react-logo.svg",
-      description: "Building modern, responsive user interfaces — the core of most of my shipped projects",
+      description: "Building modern, responsive user interfaces, the core of most of my shipped projects",
       experience: "3+ years",
       projects: 12
     },
@@ -278,7 +316,7 @@ const Index = () => {
       level: 85,
       color: "#FFFFFF",
       icon: "/placeholder.svg",
-      description: "Full-stack apps with Next.js — including ApplyLoop, a multi-vendor marketplace",
+      description: "Full-stack apps with Next.js, including ApplyLoop, a multi-vendor marketplace",
       experience: "2+ years",
       projects: 6
     },
@@ -296,7 +334,7 @@ const Index = () => {
       level: 85,
       color: "#21759B",
       icon: "/placeholder.svg",
-      description: "Themes, plugins, Elementor and WooCommerce — including the NGX Banks Stock Ticker plugin",
+      description: "Themes, plugins, Elementor and WooCommerce, including the NGX Banks Stock Ticker plugin",
       experience: "2+ years",
       projects: 8
     },
@@ -332,7 +370,7 @@ const Index = () => {
       level: 75,
       color: "#3776AB",
       icon: "/placeholder.svg",
-      description: "AI and automation — maize disease detection with TensorFlow/OpenCV, and the Naija Torch news pipeline",
+      description: "AI and automation, maize disease detection with TensorFlow/OpenCV, and the Naija Torch news pipeline",
       experience: "2+ years",
       projects: 4
     },
@@ -386,7 +424,7 @@ const Index = () => {
       level: 75,
       color: "#FF6B35",
       icon: "/placeholder.svg",
-      description: "SEO, AI workflows and automation — including the automated Naija Torch news pipeline",
+      description: "SEO, AI workflows and automation, including the automated Naija Torch news pipeline",
       experience: "2+ years",
       projects: 5
     }
@@ -444,63 +482,47 @@ const Index = () => {
     e.preventDefault();
     setFormStatus({ loading: true, success: null, error: null });
 
-    // Save a copy to Firestore first (best effort — the email is the delivery)
+    // Save a copy to Firestore first (best effort, the email is the delivery)
     try { await saveContactMessage(formData); } catch (error) { console.error("Error saving message: ", error); }
 
     // Then open the visitor's own email app with a pre-addressed message to Fisayo,
     // so the message actually reaches his inbox instead of sitting in a database.
     const subject = encodeURIComponent(formData.subject || `Portfolio enquiry from ${formData.name}`);
-    const body = encodeURIComponent(`Hi Fisayo,\n\n${formData.message}\n\n— ${formData.name} (${formData.email})`);
+    const body = encodeURIComponent(`Hi Fisayo,\n\n${formData.message}\n\n, ${formData.name} (${formData.email})`);
     window.location.href = `mailto:adesanyafisayo112@gmail.com?subject=${subject}&body=${body}`;
-    setFormStatus({ loading: false, success: "Opening your email app — your message is addressed to adesanyafisayo112@gmail.com. Just press send.", error: null });
+    setFormStatus({ loading: false, success: "Opening your email app, your message is addressed to adesanyafisayo112@gmail.com. Just press send.", error: null });
     setFormData({ name: '', email: '', subject: '', message: '' });
   };
-
-  // Add these functions for the project carousel
-  const nextProject = () => {
-    setActiveProjectIndex((prev) => (prev + 1) % (projects.length - 2));
-  };
-
-  const prevProject = () => {
-    setActiveProjectIndex((prev) => (prev - 1 + (projects.length - 2)) % (projects.length - 2));
-  };
-
-  // Add this effect for auto-rotation
-  useEffect(() => {
-    const interval = setInterval(() => {
-      nextProject();
-    }, 5000); // Change project every 5 seconds
-    
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <div className={`min-h-screen bg-[#121212] text-white main-content ${bgImageLoaded ? 'loaded' : ''}`}>
       {/* Navigation Menu */}
       <nav className="fixed top-0 left-0 w-full bg-[#1a1a1a] z-50 px-6 py-4">
-        <div className="max-w-6xl mx-auto flex justify-between items-center">
+        <div className="max-w-6xl mx-auto flex justify-between items-center gap-8">
           <div className="text-xl font-bold text-blue-400">OLUWAFISAYOMI ADESANYA</div>
           
           {/* Dynamic Clock and Exchange Rate */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-4 shrink-0">
             <div className="flex items-center space-x-2">
               <Clock className="w-5 h-5 text-blue-400" />
-              <span className="font-mono">{formattedTime}</span>
+              <span className="font-mono whitespace-nowrap">{formattedTime}</span>
             </div>
             <div className="flex items-center space-x-2">
               <DollarSign className="w-5 h-5 text-green-400" />
-              <span className="font-mono">
+              <span className="font-mono whitespace-nowrap">
                 {loading ? 'Loading...' : `₦${exchangeRate?.toLocaleString()}`}
               </span>
             </div>
           </div>
           
-          <ul className="hidden md:flex space-x-8">
+          <ul className="hidden md:flex space-x-6">
             {[
               { id: "home", label: "Home" },
-              { id: "about", label: "About" },
-              { id: "resume", label: "Resume" },
               { id: "portfolio", label: "Portfolio" },
+
+              { id: "about", label: "About" },
+
+              { id: "resume", label: "Resume" },
                             { id: "roadmap", label: "Roadmap" },
               { id: "certifications", label: "Certifications" },
               { id: "contact", label: "Contact" }
@@ -547,9 +569,11 @@ const Index = () => {
         <ul className="flex flex-col p-4">
           {[
             { id: "home", label: "Home" },
-            { id: "about", label: "About" },
-            { id: "resume", label: "Resume" },
             { id: "portfolio", label: "Portfolio" },
+
+            { id: "about", label: "About" },
+
+            { id: "resume", label: "Resume" },
                         { id: "roadmap", label: "Roadmap" },
             { id: "certifications", label: "Certifications" },
             { id: "contact", label: "Contact" }
@@ -619,28 +643,48 @@ const Index = () => {
           <h1 className="text-4xl md:text-6xl font-bold mb-4 hero-anim">
             I'm <span className="text-blue-400">OLUWAFISAYOMI ADESANYA.</span>
           </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-2xl mb-8 hero-anim">
-            Full-Stack Developer
-          </p>
-          
-          {/* Dynamic Date Display */}
-          <div className="bg-[#252525]/80 backdrop-blur-sm inline-block px-4 py-2 rounded-lg mb-8 hero-anim animation-delay-300">
-            <p className="text-gray-300">{formattedDate}</p>
+          {/* Availability badges */}
+          <div className="flex flex-wrap gap-3 mb-6 hero-anim">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm text-white backdrop-blur-md">
+              <span className="h-2 w-2 rounded-full bg-green-400" />
+              Based in Lagos, Nigeria
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/40 bg-blue-500/15 px-4 py-1.5 text-sm text-blue-300 backdrop-blur-md">
+              <span className="h-2 w-2 rounded-full bg-blue-400" />
+              Available for freelance projects
+            </span>
           </div>
-          
-          <div className="hero-anim animation-delay-500">
-            <a href="#about" 
+          <p className="text-gray-200 text-xl md:text-2xl max-w-2xl mb-4 hero-anim leading-snug">
+            Full stack developer building live websites, web apps, and online stores for businesses, founders, and creators.
+          </p>
+          <p className="text-gray-400 text-base md:text-lg max-w-2xl mb-8 hero-anim">
+            Founder of Ignis Tech and Naija Torch. React, Next.js, WordPress, Python, and Supabase.
+          </p>
+          <div className="flex flex-wrap items-center gap-4 hero-anim animation-delay-300">
+            <a href="#portfolio"
                onClick={(e) => {
                  e.preventDefault();
-                 scrollToSection("about");
+                 scrollToSection("portfolio");
                }}
                className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-md transition-colors inline-flex items-center group">
-              More About Me
+              View Work
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </a>
+            <a href="#contact"
+               onClick={(e) => {
+                 e.preventDefault();
+                 scrollToSection("contact");
+               }}
+               className="border border-blue-500/60 bg-blue-500/10 hover:bg-blue-500 text-blue-400 hover:text-white px-6 py-3 rounded-md transition-colors inline-flex items-center">
+              Hire Me
+            </a>
           </div>
+          <p className="text-gray-400 mt-6 hero-anim animation-delay-500">
+            Prefer email directly?{" "}
+            <a href="mailto:adesanyafisayo112@gmail.com" className="text-blue-400 hover:underline">adesanyafisayo112@gmail.com</a>
+          </p>
         </div>
       </section>
 
@@ -684,8 +728,182 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Services Section */}
+      <section id="services" className="py-20 md:py-24 px-6 reveal">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-xs md:text-sm uppercase tracking-widest text-gray-400 mb-2">Services</h2>
+            <h1 className="text-2xl md:text-4xl font-bold">What I Can Build For You.</h1>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-2xl border border-white/10 bg-[#1E1E1E] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50">
+              <h3 className="text-xl font-bold mb-3">Websites and web apps</h3>
+              <p className="text-gray-300 text-sm leading-relaxed mb-4">Custom websites and web applications, designed and built end to end, then shipped live and supported in production.</p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">React</span>
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">Next.js</span>
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">TypeScript</span>
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">Supabase</span>
+              </div>
+              <p className="text-gray-400 text-sm">Proof: Naija Torch, Shake Autos</p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#1E1E1E] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50">
+              <h3 className="text-xl font-bold mb-3">WordPress and online stores</h3>
+              <p className="text-gray-300 text-sm leading-relaxed mb-4">WordPress sites and WooCommerce stores, from theme setup to products, payments, and checkout.</p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">WordPress</span>
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">WooCommerce</span>
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">Elementor</span>
+              </div>
+              <p className="text-gray-400 text-sm">Proof: Ayoglow</p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#1E1E1E] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50">
+              <h3 className="text-xl font-bold mb-3">AI and automation</h3>
+              <p className="text-gray-300 text-sm leading-relaxed mb-4">AI features and automation that save time, from disease detection models to automated news pipelines.</p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">Python</span>
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">TensorFlow</span>
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">SEO</span>
+              </div>
+              <p className="text-gray-400 text-sm">Proof: Maize Leaf Disease Detection, Naija Torch</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Section */}
+      <section id="portfolio" className="py-20 md:py-24 px-6 reveal">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-10 md:mb-14">
+            <h2 className="text-xs md:text-sm uppercase tracking-widest text-gray-400 mb-2">Portfolio</h2>
+            <h1 className="text-2xl md:text-4xl font-bold">Selected Work.</h1>
+            <p className="text-gray-300 mt-3 md:mt-4 text-sm md:text-base">Four projects, newest first. Every one is live or open source, click through and see for yourself.</p>
+          </div>
+
+          {/* Selected Work, Snellenberg style: large alternating rows */}
+          <div className="mb-14 md:mb-20">
+            {featuredProjects.map((project, index) => (
+              <div key={project.id} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center mb-12 md:mb-16 last:mb-0 reveal">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group relative block overflow-hidden rounded-2xl border border-white/10 ${index % 2 === 1 ? "md:order-2" : ""}`}
+                  aria-label={`View ${project.title}`}
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/20" />
+                    <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-white/20 blur-md transition-all duration-700 group-hover:left-[120%]" />
+                  </div>
+                </a>
+                <div className={index % 2 === 1 ? "md:order-1" : ""}>
+                  <div className="flex flex-wrap items-center gap-3 mb-3">
+                    <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-400">{project.role}</span>
+                    <span className="text-sm text-gray-400">{project.yearLabel}</span>
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-bold mb-3">{project.title}</h3>
+                  <p className="text-gray-300 mb-4">{project.outcome}</p>
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {project.technologies.map((tech, techIndex) => (
+                      <span key={techIndex} className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">{tech}</span>
+                    ))}
+                  </div>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center font-medium text-blue-400 hover:text-blue-300"
+                  >
+                    <span>{project.linkLabel}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center">More Projects</h3>
+
+          {/* Uniform project catalogue, every card the same size, newest first */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(showAllProjects ? projects.slice(4) : projects.slice(4, 7)).map((project) => (
+              <div key={project.id} className="project-card group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1E1E1E] transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-full flex-col"
+                  aria-label={`View ${project.title} project`}
+                >
+                  {/* Image with glazing effect, frosted-glass title panel + light sweep on hover, VHL-gallery style zoom */}
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {/* Soft gloss across the image */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-black/20" />
+                    {/* Sheet of glass sliding across on hover */}
+                    <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-white/20 blur-md transition-all duration-700 group-hover:left-[120%]" />
+                    {/* Frosted-glass title panel */}
+                    <div className="absolute inset-x-0 bottom-0 border-t border-white/25 bg-black/45 px-5 py-4 backdrop-blur-md">
+                      <div className="flex items-center justify-between gap-3">
+                        <h3 className="text-lg font-bold text-white">{project.title}</h3>
+                        {project.year && (
+                          <span className="shrink-0 rounded-full border border-white/30 bg-black/30 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-sm">{project.year}</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  {/* Card body, fixed layout so every card lines up */}
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-gray-300">{project.description}</p>
+                    <div className="mt-auto">
+                      <div className="mb-4 flex flex-wrap gap-2">
+                        {project.technologies.map((tech, index) => (
+                          <span key={index} className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">{tech}</span>
+                        ))}
+                      </div>
+                      <div className="flex items-center font-medium text-blue-400">
+                        <span>View Project</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            ))}
+          </div>
+
+          {/* See more / Show less */}
+          {projects.slice(4).length > 3 && (
+            <div className="mt-10 text-center">
+              <button
+                onClick={() => setShowAllProjects((prev) => !prev)}
+                className="rounded-full border border-blue-500/50 bg-blue-500/10 px-8 py-3 font-medium text-blue-400 transition-colors hover:bg-blue-500 hover:text-white"
+                aria-expanded={showAllProjects}
+              >
+                {showAllProjects ? "Show Less" : `See More Projects (${projects.slice(4).length - 3} more)`}
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* About Section */}
-      <section id="about" className="py-16 md:py-20 px-6 bg-[#1a1a1a] reveal">
+      <section id="about" className="py-20 md:py-24 px-6 bg-[#1a1a1a] reveal">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="text-sm md:text-base text-gray-400 mb-2">About</h2>
@@ -709,12 +927,12 @@ const Index = () => {
             <div className="md:col-span-1 space-y-6 md:space-y-8">
               <div>
                 <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Profile</h3>
-                <p className="text-sm md:text-base text-gray-300 mb-4">Full-stack web developer and technology lead with a BSc in Computer Science (Second Class Upper, CGPA 3.64/5.0). Founder of Ignis Tech, where I teach 100+ virtual trainees, and Founder & Developer of Naija Torch, a Nigerian digital news platform I built and run. I ship production web applications in React, Next.js, Node.js/Express and WordPress — from multi-vendor e-commerce to a news automation pipeline — and I support them in production.</p>
+                <p className="text-sm md:text-base text-gray-300 mb-4">Full-stack web developer and technology lead with a BSc in Computer Science (Second Class Upper, CGPA 3.64/5.0). Founder of Ignis Tech, where I teach 100+ virtual trainees, and Founder & Developer of Naija Torch, a Nigerian digital news platform I built and run. I ship production web applications in React, Next.js, Node.js/Express and WordPress, from multi-vendor e-commerce to a news automation pipeline, and I support them in production.</p>
                 <ul className="space-y-2 text-sm md:text-base">
                   <li><strong>Fullname:</strong> ADESANYA OLUWAFISAYOMI IGNATIUS</li>
                   <li><strong>Job:</strong> Full-Stack Developer</li>
                   <li><strong>Email:</strong> Adesanyafisayo112@gmail.com</li>
-                  <li><strong>Location:</strong> Lagos, Nigeria · Available for remote work worldwide</li>
+                  <li><strong>Location:</strong> Lagos, Nigeria, available for remote work worldwide</li>
                 </ul>
               </div>
               
@@ -893,31 +1111,31 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Resume / Experience Section — from Fisayo's CV (Dec 2026, CV v3) */}
-      <section id="resume" className="py-16 md:py-20 px-6 reveal">
+      {/* Resume / Experience Section, from Fisayo's CV (Dec 2026, CV v3) */}
+      <section id="resume" className="py-20 md:py-24 px-6 reveal">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="text-sm md:text-base text-gray-400 mb-2">Resume</h2>
             <h1 className="text-2xl md:text-4xl font-bold">Experience & Education</h1>
-            <p className="text-gray-300 mt-3 md:mt-4 text-sm md:text-base">What I have built and where I have worked — full CV available to download above.</p>
+            <p className="text-gray-300 mt-3 md:mt-4 text-sm md:text-base">What I have built and where I have worked, full CV available to download above.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             <div className="bg-[#252525] p-6 rounded-xl">
               <h3 className="text-xl font-bold mb-4">Work Experience</h3>
               <ul className="space-y-4 text-sm md:text-base text-gray-300">
-                <li><strong className="text-white">Founder & Developer — Naija Torch</strong><br />Aug 2026 – Present · Built and run a Nigerian digital news platform, including an automated Python news pipeline.</li>
-                <li><strong className="text-white">Founder — Ignis Tech</strong><br />2024 – Present · Virtual tech training business, teaching 100+ trainees web development, WordPress, e-commerce, AI & automation.</li>
-                <li><strong className="text-white">IT Solutions Specialist — Euriun Technologies</strong><br />2026 – Oct 2026 · IT solutions and day-to-day technical support for business clients.</li>
-                <li><strong className="text-white">IT Intern (NYSC) — LASUSTECH</strong><br />Jun 2025 – Jul 2026 · IT support during national service; two NYSC awards (Community Development Service and Platoon President).</li>
-                <li><strong className="text-white">Software Developer (Contract) — Gremay Publishers</strong><br />Jan – Feb 2025 · Built software solutions for a publishing client.</li>
+                <li><strong className="text-white">Founder & Developer, Naija Torch</strong><br />Aug 2026  to  Present · Built and run a Nigerian digital news platform, including an automated Python news pipeline.</li>
+                <li><strong className="text-white">Founder, Ignis Tech</strong><br />2024  to  Present · Virtual tech training business, teaching 100+ trainees web development, WordPress, e-commerce, AI & automation.</li>
+                <li><strong className="text-white">IT Solutions Specialist, Euriun Technologies</strong><br />2026  to  Oct 2026 · IT solutions and day-to-day technical support for business clients.</li>
+                <li><strong className="text-white">IT Intern (NYSC), LASUSTECH</strong><br />Jun 2025  to  Jul 2026 · IT support during national service; two NYSC awards (Community Development Service and Platoon President).</li>
+                <li><strong className="text-white">Software Developer (Contract), Gremay Publishers</strong><br />Jan  to  Feb 2025 · Built software solutions for a publishing client.</li>
               </ul>
             </div>
 
             <div className="space-y-6 md:space-y-8">
               <div className="bg-[#252525] p-6 rounded-xl">
                 <h3 className="text-xl font-bold mb-4">Education</h3>
-                <p className="text-sm md:text-base text-gray-300"><strong className="text-white">BSc Computer Science — Olabisi Onabanjo University</strong><br />2021 – 2024 · Second Class (Honours), Upper Division — CGPA 3.64/5.0. Final-year project: Python AI model for maize disease detection, tested with 80 farmers across 80 hectares in Isiwo, Ijebu-Ode.</p>
+                <p className="text-sm md:text-base text-gray-300"><strong className="text-white">BSc Computer Science, Olabisi Onabanjo University</strong><br />2021  to  2024 · Second Class (Honours), Upper Division, CGPA 3.64/5.0. Final-year project: Python AI model for maize disease detection, tested with 80 farmers across 80 hectares in Isiwo, Ijebu-Ode.</p>
               </div>
               <div className="bg-[#252525] p-6 rounded-xl">
                 <h3 className="text-xl font-bold mb-4">Certifications</h3>
@@ -932,140 +1150,32 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Portfolio Section */}
-      <section id="portfolio" className="py-16 md:py-20 px-6 reveal">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="text-sm md:text-base text-gray-400 mb-2">Portfolio</h2>
-            <h1 className="text-2xl md:text-4xl font-bold">Check Out Some of My Projects.</h1>
-            <p className="text-gray-300 mt-3 md:mt-4 text-sm md:text-base">Take a peek at a few of my projects and see the magic happen!</p>
-          </div>
-          
-          {/* First two projects in grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-10 md:mb-16">
-            {projects.slice(0, 2).map((project) => (
-              <div key={project.id} className="project-card group">
-                <a 
-                  href={project.url} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="block h-full"
-                  aria-label={`View ${project.title} project`}
-                >
-                  <div className="relative h-full overflow-hidden rounded-xl">
-                    <img 
-                      src={project.image} 
-                      alt={project.title}
-                      loading="lazy" className="project-image w-full h-full object-cover"
-                    />
-                    <div className="project-overlay absolute inset-0 flex flex-col justify-end p-6">
-                      <h3 className="text-xl font-bold mb-2 text-white">{project.title}</h3>
-                      <p className="text-gray-300 mb-4">{project.description}</p>
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {project.technologies.map((tech, index) => (
-                          <span key={index} className="bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-sm">{tech}</span>
-                        ))}
-                      </div>
-                      <div className="view-project flex items-center text-blue-400">
-                        <span>View Project</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              </div>
-            ))}
-          </div>
-          
-          {/* Projects 3+ in carousel */}
-          <h3 className="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center">Featured Projects</h3>
-          <div className="project-carousel-container relative">
-            {/* Navigation Arrows */}
-            <button 
-              onClick={prevProject}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-[#252525] p-3 rounded-full hover:bg-blue-500 transition-colors"
-              aria-label="Previous project"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            
-            <button 
-              onClick={nextProject}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-[#252525] p-3 rounded-full hover:bg-blue-500 transition-colors"
-              aria-label="Next project"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-            
-            {/* Projects Carousel */}
-            <div 
-              ref={projectCarouselRef}
-              className="project-carousel overflow-hidden rounded-xl bg-[#1E1E1E] h-[300px] md:h-[500px]"
-            >
-              <div 
-                className="project-track flex transition-transform duration-500 ease-out h-full"
-                style={{ transform: `translateX(-${activeProjectIndex * 100}%)` }}
-              >
-                {projects.slice(2).map((project, index) => (
-                  <div key={project.id} className="project-card-carousel w-full flex-shrink-0 h-full">
-                    <a 
-                      href={project.url} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="block h-full"
-                      aria-label={`View ${project.title} project`}
-                    >
-                      <div className="relative h-full overflow-hidden">
-                        <img 
-                          src={project.image} 
-                          alt={project.title}
-                          loading="lazy" className="carousel-image w-full h-full object-cover"
-                        />
-                        <div className="carousel-overlay absolute inset-0 flex flex-col justify-end p-4 md:p-8 bg-gradient-to-t from-black/80 to-transparent">
-                          <h3 className="text-xl md:text-2xl font-bold mb-2 md:mb-3 text-white">{project.title}</h3>
-                          <p className="text-gray-300 mb-3 md:mb-5 text-sm md:text-lg max-w-3xl">{project.description}</p>
-                          <div className="flex flex-wrap gap-1 md:gap-2 mb-3 md:mb-5">
-                            {project.technologies.map((tech, index) => (
-                              <span key={index} className="bg-blue-500/30 text-blue-400 px-2 md:px-4 py-1 md:py-1.5 rounded-full text-xs md:text-sm">{tech}</span>
-                            ))}
-                          </div>
-                          <div className="view-project flex items-center text-blue-400 bg-[#1a1a1a]/60 w-fit px-3 md:px-5 py-2 md:py-3 rounded-lg backdrop-blur-sm hover:bg-[#1a1a1a] transition-all text-sm md:text-base">
-                            <span>View Project</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                          </div>
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                ))}
-              </div>
+      {/* Values Section */}
+      <section className="py-20 md:py-24 px-6 reveal">
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="text-xs md:text-sm uppercase tracking-widest text-gray-400 mb-6">How I Work</h2>
+          <p className="text-2xl md:text-4xl font-bold leading-snug">
+            Ship real products. <span className="text-blue-400">Build for real users.</span> Teach what I learn. Quality first, no shortcuts.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12">
+            <div>
+              <p className="text-3xl md:text-4xl font-bold text-blue-400">100+</p>
+              <p className="text-gray-400 mt-1 text-sm">virtual trainees taught at Ignis Tech</p>
             </div>
-            
-            {/* Project Indicators */}
-            <div className="flex justify-center mt-6 space-x-2">
-              {projects.slice(2).map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveProjectIndex(index)}
-                  className={`w-3 h-3 rounded-full transition-all ${
-                    index === activeProjectIndex 
-                      ? 'bg-blue-500 w-8' 
-                      : 'bg-gray-600 hover:bg-gray-500'
-                  }`}
-                  aria-label={`Go to project ${index + 3}`}
-                />
-              ))}
+            <div>
+              <p className="text-3xl md:text-4xl font-bold text-blue-400">80</p>
+              <p className="text-gray-400 mt-1 text-sm">farmers tested the maize model on 80 hectares in Isiwo, Ijebu Ode</p>
+            </div>
+            <div>
+              <p className="text-3xl md:text-4xl font-bold text-blue-400">10 projects</p>
+              <p className="text-gray-400 mt-1 text-sm">designed, built, and shipped live</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-16 md:py-20 px-6 bg-[#1a1a1a] reveal">
+      <section id="contact" className="py-20 md:py-24 px-6 bg-[#1a1a1a] reveal">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="text-sm md:text-base text-gray-400 mb-2">Contact</h2>
@@ -1175,6 +1285,14 @@ const Index = () => {
                 </div>
               </div>
               
+              <div className="bg-[#252525] p-4 md:p-6 rounded-xl">
+                <h3 className="text-lg md:text-xl font-bold mb-3 md:mb-4">Chat on WhatsApp</h3>
+                <div className="flex items-center text-gray-300 text-sm md:text-base">
+                  <Phone className="w-4 h-4 md:w-5 md:h-5 text-blue-400 mr-2" />
+                  <a href="https://wa.me/2348138784682" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">+234 813 878 4682</a>
+                </div>
+              </div>
+              
               <div className="flex space-x-3 md:space-x-4">
                 <a href="https://github.com/Adesanya221" target="_blank" rel="noopener noreferrer" 
                   className="p-3 md:p-4 bg-[#252525] rounded-full hover:bg-blue-500 transition-colors">
@@ -1195,7 +1313,13 @@ const Index = () => {
       </section>
       
       {/* Footer */}
-      <footer className="py-4 md:py-6 px-6 text-center text-gray-400 text-sm">
+      <footer className="py-6 md:py-8 px-6 text-center text-gray-400 text-sm">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-3">
+          <a href="mailto:adesanyafisayo112@gmail.com" className="text-blue-400 hover:underline">adesanyafisayo112@gmail.com</a>
+          <a href="tel:+2348138784682" className="text-blue-400 hover:underline">+234 813 878 4682</a>
+          <a href="https://wa.me/2348138784682" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">WhatsApp</a>
+          <a href="https://github.com/Adesanya221" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">GitHub</a>
+        </div>
         <p>© Copyright {new Date().getFullYear()} Oluwafisayomi Adesanya</p>
       </footer>
     </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Github, Linkedin, Mail, Twitter, Clock, DollarSign, Menu, X, MapPin, Phone, ChevronLeft, ChevronRight } from "lucide-react";
+import { Github, Linkedin, Mail, Clock, DollarSign, Menu, X, MapPin, Phone, ChevronLeft, ChevronRight } from "lucide-react";
 import { AboutSidebar } from "@/components/AboutSidebar";
 import { NewsWidget } from "@/components/NewsWidget";
 import { Separator } from "@/components/ui/separator";
@@ -45,7 +45,7 @@ const Index = () => {
   useEffect(() => {
     let animationFrame: number;
     let startTime: number | null = null;
-    const duration = 5000; // 5 seconds to complete
+    const duration = 2000; // 2 seconds to complete
     
     const animateProgress = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
@@ -73,22 +73,22 @@ const Index = () => {
     // Phase 0: Initial delay
     const phase0 = setTimeout(() => {
       setWelcomePhase(1); // Show "Welcome"
-    }, 500);
+    }, 300);
     
     // Phase 1: Show "Welcome"
     const phase1 = setTimeout(() => {
       setWelcomePhase(2); // Show "to my world"
-    }, 1500);
+    }, 800);
     
     // Phase 2: Show full message and start loading
     const phase2 = setTimeout(() => {
       setWelcomePhase(3); // Start loading animation
-    }, 3000);
+    }, 1500);
     
     // Phase 3: Show enter button when loading is complete
     const phase3 = setTimeout(() => {
       setShowEnterButton(true); // Show enter button
-    }, 6000);
+    }, 2500);
     
     return () => {
       clearTimeout(phase0);
@@ -167,7 +167,7 @@ const Index = () => {
   };
 
   // About me content
-  const aboutContent = "I specialize in building modern web applications using React, TypeScript, and other cutting-edge technologies.";
+  const aboutContent = "I am a full-stack developer building modern web applications with React, TypeScript, Next.js and Node.js — from multi-vendor e-commerce to a Nigerian news platform I run in production.";
   const tools = ["React", "TypeScript", "Node.js", "Tailwind CSS"];
 
   // Format time with seconds
@@ -236,55 +236,71 @@ const Index = () => {
     alert("Sorry, there was an issue downloading the CV. Please try again later or contact me directly.");
   };
 
-  // Add this projects array to your component
+  // Projects — real, live work (Dec 2026). Every URL below was verified.
   const projects = [
     {
       id: 1,
-      title: "CITIZEN APP ",
-      description: "A webapplication that gives live updates of the current situation in the country.",
+      title: "Naija Torch",
+      description: "Nigerian digital news platform I built and run — news, Trend Room discussion, Events, Listen Now audio and the Naija Torch Brief newsletter.",
       image: "/assets/projects/project-1.jpg",
-      url: "https://citizenapp-1acc6.web.app", // Replace with your actual project URL
-      technologies: ["React", "Node.js"]
+      url: "https://news-platform-adesanya221s-projects.vercel.app",
+      technologies: ["React", "TypeScript", "Supabase", "Python"]
     },
     {
       id: 2,
-      title: "crypto-dashboard",
-      description: "A dashboard for crypto currency",
-      image: "/assets/projects/project-3.jpg",
-      url: "https://crypto-frontend-5bd9a.web.app", // Replace with your actual project URL
-      technologies: ["React", "TypeScript", "css", "firebase", "Chart.js"]
+      title: "Shake Autos",
+      description: "Car marketplace for buying and selling verified cars in Nigeria, with dealer listings, search and a price filter.",
+      image: "/assets/projects/project-2.jpg",
+      url: "https://cars-marketplace-adesanya221s-projects.vercel.app",
+      technologies: ["TypeScript", "React", "Supabase"]
     },
     {
       id: 3,
-      title: "potifolio",
-      description: "A portfolio website for a software developer using fundamentals of html, css and javascript",
-      image: "/assets/projects/project-2.jpg",
-      url: "https://adesanya221.github.io/Adesanya-oluwafisayomi-s-Potifolio/", // Fixed URL formatting
-      technologies: ["html", "css", "javascript", "github"]
+      title: "Maize Leaf Disease Detection",
+      description: "An AI-powered web application that detects maize leaf diseases using machine learning, helping farmers identify and treat crop diseases early.",
+      image: "/assets/projects/project-3.jpg",
+      url: "https://github.com/Adesanya221/Maize-Leaf-disease-detection-model-using-AI",
+      technologies: ["Python", "TensorFlow", "OpenCV", "Streamlit"]
     },
     {
       id: 4,
-      title: "Weather Forecast App",
-      description: "Real-time weather updates and forecasts",
+      title: "Ignis Tech",
+      description: "Virtual tech training platform I founded — teaching 100+ trainees web development, WordPress, e-commerce, AI & automation and more.",
       image: "/assets/projects/project-1.jpg",
-      url: "https://github.com/Adesanya221/project4", // Replace with your actual project URL
-      technologies: ["JavaScript", "Weather API"]
+      url: "https://github.com/Adesanya221/Ignis_Tech",
+      technologies: ["React", "TypeScript", "Tailwind CSS"]
     },
     {
       id: 5,
-      title: "Recipe Finder",
-      description: "Discover and save your favorite recipes",
-      image: "/assets/projects/project-1.jpg",
-      url: "https://github.com/Adesanya221/project5", // Replace with your actual project URL
-      technologies: ["React", "Food API"]
+      title: "CITIZEN APP",
+      description: "A web application that gives live updates of the current situation in the country, with real-time data and interactive maps.",
+      image: "/assets/projects/project-2.jpg",
+      url: "https://citizenapp-1acc6.web.app",
+      technologies: ["React", "Node.js", "Firebase"]
     },
     {
       id: 6,
-      title: "Portfolio Website",
-      description: "Showcase your work with this template",
+      title: "Crypto Dashboard",
+      description: "An interactive cryptocurrency dashboard with real-time price tracking, charts, and portfolio management features.",
+      image: "/assets/projects/project-3.jpg",
+      url: "https://crypto-frontend-5bd9a.web.app",
+      technologies: ["React", "TypeScript", "Firebase", "Chart.js"]
+    },
+    {
+      id: 7,
+      title: "Ogun Weather App",
+      description: "A weather app that gives live updates of the current weather in Ogun State, with real-time data and interactive maps.",
       image: "/assets/projects/project-1.jpg",
-      url: "https://github.com/Adesanya221/portfolio", // Replace with your actual project URL
-      technologies: ["React", "TypeScript"]
+      url: "http://ogun-weather-7f4b0.web.app",
+      technologies: ["React", "TypeScript", "Tailwind CSS", "Firebase", "Chart.js"]
+    },
+    {
+      id: 8,
+      title: "Snake Game",
+      description: "A simple snake game built with Vite, Tailwind CSS, and React.",
+      image: "/assets/projects/project-2.jpg",
+      url: "https://snakegame-8329b.web.app",
+      technologies: ["React", "Tailwind CSS", "Vite"]
     }
   ];
 
@@ -343,6 +359,24 @@ const Index = () => {
       description: "Creating semantic, accessible, and responsive layouts",
       experience: "4+ years",
       projects: 20
+    },
+    {
+      name: "Python",
+      level: 70,
+      color: "#3776AB",
+      icon: "/placeholder.svg",
+      description: "Building AI and data projects — including a maize leaf disease detection model with TensorFlow and OpenCV",
+      experience: "2+ years",
+      projects: 4
+    },
+    {
+      name: "SQL",
+      level: 65,
+      color: "#336791",
+      icon: "/placeholder.svg",
+      description: "Designing databases and writing queries for web applications",
+      experience: "2+ years",
+      projects: 3
     }
   ];
 
@@ -523,7 +557,7 @@ const Index = () => {
       {/* Navigation Menu */}
       <nav className="fixed top-0 left-0 w-full bg-[#1a1a1a] z-50 px-6 py-4">
         <div className="max-w-6xl mx-auto flex justify-between items-center">
-          <div className="text-xl font-bold text-blue-400">ADESANYA IGNATIUS</div>
+          <div className="text-xl font-bold text-blue-400">OLUWAFISAYOMI ADESANYA</div>
           
           {/* Dynamic Clock and Exchange Rate */}
           <div className="hidden md:flex items-center space-x-6">
@@ -657,10 +691,10 @@ const Index = () => {
         <div className="max-w-6xl mx-auto w-full relative z-20">
           <h2 className="text-sm md:text-base text-gray-300 mb-2 animate-fadeIn">Hello,</h2>
           <h1 className="text-4xl md:text-6xl font-bold mb-4 animate-slideInFromLeft">
-            I'm <span className="text-blue-400">ADESANYA IGNATIUS.</span>
+            I'm <span className="text-blue-400">OLUWAFISAYOMI ADESANYA.</span>
           </h1>
           <p className="text-gray-300 text-lg md:text-xl max-w-2xl mb-8 animate-slideInFromRight">
-            Software Developer
+            Full-Stack Developer
           </p>
           
           {/* Dynamic Date Display */}
@@ -737,11 +771,11 @@ const Index = () => {
               <div className="relative">
                 <img 
                   src="/assets/profile/main.jpg" 
-                  alt="ADESANYA IGNATIUS" 
+                  alt="OLUWAFISAYOMI ADESANYA" 
                   className="w-full h-auto rounded-xl"
                 />
                 <div className="absolute -bottom-3 -right-3 md:-bottom-4 md:-right-4 bg-blue-500 text-white px-3 md:px-6 py-1 md:py-2 rounded-lg text-sm md:text-base">
-                  Software Developer
+                  Full-Stack Developer
                 </div>
               </div>
             </div>
@@ -751,8 +785,8 @@ const Index = () => {
                 <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Profile</h3>
                 <ul className="space-y-2 text-sm md:text-base">
                   <li><strong>Fullname:</strong> ADESANYA OLUWAFISAYOMI IGNATIUS</li>
-                  <li><strong>Job:</strong> Software Developer</li>
-                  <li><strong>Email:</strong> Adesanyafisayo112@email.com</li>
+                  <li><strong>Job:</strong> Full-Stack Developer</li>
+                  <li><strong>Email:</strong> Adesanyafisayo112@gmail.com</li>
                 </ul>
               </div>
               
@@ -1152,7 +1186,7 @@ const Index = () => {
                 <h3 className="text-lg md:text-xl font-bold mb-3 md:mb-4">Email Me At</h3>
                 <div className="flex items-center text-gray-300 text-sm md:text-base">
                   <Mail className="w-4 h-4 md:w-5 md:h-5 text-blue-400 mr-2" />
-                  <p className="break-all">adesanyafisayo112@email.com</p>
+                  <p className="break-all">adesanyafisayo112@gmail.com</p>
                 </div>
               </div>
               
@@ -1173,13 +1207,9 @@ const Index = () => {
                   className="p-3 md:p-4 bg-[#252525] rounded-full hover:bg-blue-500 transition-colors">
                   <Linkedin className="w-5 h-5 md:w-6 md:h-6" />
                 </a>
-                <a href="mailto:adesanyafisayo112@email.com"
+                <a href="mailto:adesanyafisayo112@gmail.com"
                   className="p-3 md:p-4 bg-[#252525] rounded-full hover:bg-blue-500 transition-colors">
                   <Mail className="w-5 h-5 md:w-6 md:h-6" />
-                </a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
-                  className="p-3 md:p-4 bg-[#252525] rounded-full hover:bg-blue-500 transition-colors">
-                  <Twitter className="w-5 h-5 md:w-6 md:h-6" />
                 </a>
               </div>
             </div>
@@ -1189,7 +1219,7 @@ const Index = () => {
       
       {/* Footer */}
       <footer className="py-4 md:py-6 px-6 text-center text-gray-400 text-sm">
-        <p>© Copyright {new Date().getFullYear()}</p>
+        <p>© Copyright {new Date().getFullYear()} Oluwafisayomi Adesanya</p>
       </footer>
     </div>
   );

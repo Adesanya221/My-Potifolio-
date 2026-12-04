@@ -83,6 +83,11 @@ const Index = () => {
 
   // Smooth scroll function
   const scrollToSection = (sectionId: string) => {
+    // Roadmap and Certifications are separate pages, not sections on this page
+    if (sectionId === "roadmap" || sectionId === "certifications") {
+      window.location.href = `/${sectionId}`;
+      return;
+    }
     setActiveSection(sectionId);
     const element = document.getElementById(sectionId);
     if (element) {
@@ -496,6 +501,8 @@ const Index = () => {
               { id: "about", label: "About" },
               { id: "resume", label: "Resume" },
               { id: "portfolio", label: "Portfolio" },
+                            { id: "roadmap", label: "Roadmap" },
+              { id: "certifications", label: "Certifications" },
               { id: "contact", label: "Contact" }
             ].map(item => (
               <li key={item.id}>
@@ -543,6 +550,8 @@ const Index = () => {
             { id: "about", label: "About" },
             { id: "resume", label: "Resume" },
             { id: "portfolio", label: "Portfolio" },
+                        { id: "roadmap", label: "Roadmap" },
+            { id: "certifications", label: "Certifications" },
             { id: "contact", label: "Contact" }
           ].map((item, index) => (
             <li 

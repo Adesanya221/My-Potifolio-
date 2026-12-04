@@ -52,7 +52,11 @@ npm run build
 firebase deploy --only hosting
 ```
 
-Note: the live Firebase site was deployed from a newer build than this
-repo's main branch as of December 2026, so it also has Roadmap and
-Certifications pages that are not in this repo yet. Do not redeploy from
-this repo until those pages have been reconciled with the live site.
+The repo now also has the Roadmap (`/roadmap`) and Certifications
+(`/certifications`) pages, rebuilt from the live site's own data so the
+repo matches what visitors already see live. The Certifications cards
+are text-only on purpose — the live site's certificate images are all
+broken, so no images are used here. The live site's Resume dropdown
+link to `/assets/resume/resume.pdf.pdf` was deliberately not recreated:
+that file does not exist; the CV download on this site uses
+`/assets/profile/CV.pdf`.

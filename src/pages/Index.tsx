@@ -170,13 +170,13 @@ const Index = () => {
   // Projects, real, live work (Dec 2026). Every URL below was verified.
   // Ordered newest first. `year` is shown only where it is verified.
   // Images are real screenshots of each live site or repo, captured Dec 2026.
-  // Naija Torch and Diet Prep still use placeholders (see notes).
+  // Diet Prep still uses a placeholder: no live site or repo found for it yet.
   const projects = [
     {
       id: 1,
       title: "Naija Torch",
       description: "Nigerian digital news platform I built and run, news, Trend Room discussion, Events, Listen Now audio and the Naija Torch Brief newsletter.",
-      image: "/assets/projects/project-1.jpg",
+      image: "/assets/projects/naija-torch.jpg",
       url: "https://news-platform-adesanya221s-projects.vercel.app",
       technologies: ["React", "TypeScript", "Supabase", "Python"],
       year: 2026

@@ -169,7 +169,8 @@ const Index = () => {
 
   // Projects, real, live work (Dec 2026). Every URL below was verified.
   // Ordered newest first. `year` is shown only where it is verified.
-  // Images are the current placeholders, Fisayo will supply his own images later.
+  // Images are real screenshots of each live site or repo, captured Dec 2026.
+  // Naija Torch and Diet Prep still use placeholders (see notes).
   const projects = [
     {
       id: 1,
@@ -184,7 +185,7 @@ const Index = () => {
       id: 2,
       title: "Shake Autos",
       description: "Car marketplace for buying and selling verified cars in Nigeria, with dealer listings, search and a price filter.",
-      image: "/assets/projects/project-2.jpg",
+      image: "/assets/projects/shake-autos.jpg",
       url: "https://cars-marketplace-adesanya221s-projects.vercel.app",
       technologies: ["TypeScript", "React", "Supabase"],
       year: 2026
@@ -193,7 +194,7 @@ const Index = () => {
       id: 3,
       title: "Ignis Tech",
       description: "Virtual tech training platform I founded, teaching 100+ trainees web development, WordPress, e-commerce, AI & automation and more.",
-      image: "/assets/projects/project-1.jpg",
+      image: "/assets/projects/ignis-tech.jpg",
       url: "https://github.com/Adesanya221/Ignis_Tech",
       technologies: ["React", "TypeScript", "Tailwind CSS"],
       year: 2024
@@ -202,7 +203,7 @@ const Index = () => {
       id: 4,
       title: "Maize Leaf Disease Detection",
       description: "An AI-powered web application that detects maize leaf diseases using machine learning, helping farmers identify and treat crop diseases early.",
-      image: "/assets/projects/project-3.jpg",
+      image: "/assets/projects/maize.jpg",
       url: "https://github.com/Adesanya221/Maize-Leaf-disease-detection-model-using-AI",
       technologies: ["Python", "TensorFlow", "OpenCV", "Streamlit"],
       year: 2024
@@ -219,7 +220,7 @@ const Index = () => {
       id: 6,
       title: "Ayoglow",
       description: "E-commerce website built for a client, with product listings and checkout.",
-      image: "/assets/projects/project-1.jpg",
+      image: "/assets/projects/ayoglow.jpg",
       url: "https://github.com/Adesanya221/ayoglow-web-starter",
       technologies: ["React", "TypeScript", "Tailwind CSS"]
     },
@@ -227,7 +228,7 @@ const Index = () => {
       id: 7,
       title: "CITIZEN APP",
       description: "A web application that gives live updates of the current situation in the country, with real-time data and interactive maps.",
-      image: "/assets/projects/project-2.jpg",
+      image: "/assets/projects/citizen-app.jpg",
       url: "https://citizenapp-1acc6.web.app",
       technologies: ["React", "Node.js", "Firebase"]
     },
@@ -235,7 +236,7 @@ const Index = () => {
       id: 8,
       title: "Crypto Dashboard",
       description: "An interactive cryptocurrency dashboard with real-time price tracking, charts, and portfolio management features.",
-      image: "/assets/projects/project-3.jpg",
+      image: "/assets/projects/crypto-dashboard.jpg",
       url: "https://crypto-frontend-5bd9a.web.app",
       technologies: ["React", "TypeScript", "Firebase", "Chart.js"]
     },
@@ -243,7 +244,7 @@ const Index = () => {
       id: 9,
       title: "Ogun Weather App",
       description: "A weather app that gives live updates of the current weather in Ogun State, with real-time data and interactive maps.",
-      image: "/assets/projects/project-1.jpg",
+      image: "/assets/projects/ogun-weather.jpg",
       url: "http://ogun-weather-7f4b0.web.app",
       technologies: ["React", "TypeScript", "Tailwind CSS", "Firebase", "Chart.js"]
     },
@@ -251,44 +252,12 @@ const Index = () => {
       id: 10,
       title: "Snake Game",
       description: "A simple snake game built with Vite, Tailwind CSS, and React.",
-      image: "/assets/projects/project-2.jpg",
+      image: "/assets/projects/snake-game.jpg",
       url: "https://snakegame-8329b.web.app",
       technologies: ["React", "Tailwind CSS", "Vite"]
     }
   ];
 
-  // Selected Work, Snellenberg style: the 4 newest projects as large rows.
-  // `url` is the primary link; linkLabel says whether it opens a live site or code.
-  const featuredProjects = [
-    {
-      ...projects[0],
-      role: "Design and Development",
-      yearLabel: "2026",
-      outcome: "News platform I built and run, with Trend Room discussion, Events, Listen Now audio, and a newsletter.",
-      linkLabel: "View live site"
-    },
-    {
-      ...projects[1],
-      role: "Design and Development",
-      yearLabel: "2026",
-      outcome: "Car marketplace for buying and selling verified cars in Nigeria.",
-      linkLabel: "View live site"
-    },
-    {
-      ...projects[2],
-      role: "Founder and Development",
-      yearLabel: "2024 to present",
-      outcome: "Virtual tech training platform I founded, teaching 100+ trainees.",
-      linkLabel: "View code"
-    },
-    {
-      ...projects[3],
-      role: "AI and Development",
-      yearLabel: "2024",
-      outcome: "AI model that detects maize disease, tested with 80 farmers on 80 hectares in Isiwo, Ijebu Ode.",
-      linkLabel: "View code"
-    }
-  ];
 
   // Skills, straight from Fisayo's CV (Dec 2026, CV v3).
   // Levels are self-assessed; adjust them if any feel off.
@@ -774,67 +743,16 @@ const Index = () => {
       {/* Portfolio Section */}
       <section id="portfolio" className="py-20 md:py-24 px-6 reveal">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10 md:mb-14">
+          <div className="text-center mb-8 md:mb-12">
             <h2 className="text-xs md:text-sm uppercase tracking-widest text-gray-400 mb-2">Portfolio</h2>
-            <h1 className="text-2xl md:text-4xl font-bold">Selected Work.</h1>
-            <p className="text-gray-300 mt-3 md:mt-4 text-sm md:text-base">Four projects, newest first. Every one is live or open source, click through and see for yourself.</p>
+            <h1 className="text-2xl md:text-4xl font-bold">Check Out Some of My Projects.</h1>
+            <p className="text-gray-300 mt-3 md:mt-4 text-sm md:text-base">Newest first, take a peek at a few of my projects and see the magic happen!</p>
           </div>
 
-          {/* Selected Work, Snellenberg style: large alternating rows */}
-          <div className="mb-14 md:mb-20">
-            {featuredProjects.map((project, index) => (
-              <div key={project.id} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center mb-12 md:mb-16 last:mb-0 reveal">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group relative block overflow-hidden rounded-2xl border border-white/10 ${index % 2 === 1 ? "md:order-2" : ""}`}
-                  aria-label={`View ${project.title}`}
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/20" />
-                    <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-white/20 blur-md transition-all duration-700 group-hover:left-[120%]" />
-                  </div>
-                </a>
-                <div className={index % 2 === 1 ? "md:order-1" : ""}>
-                  <div className="flex flex-wrap items-center gap-3 mb-3">
-                    <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-400">{project.role}</span>
-                    <span className="text-sm text-gray-400">{project.yearLabel}</span>
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-bold mb-3">{project.title}</h3>
-                  <p className="text-gray-300 mb-4">{project.outcome}</p>
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {project.technologies.map((tech, techIndex) => (
-                      <span key={techIndex} className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-400">{tech}</span>
-                    ))}
-                  </div>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center font-medium text-blue-400 hover:text-blue-300"
-                  >
-                    <span>{project.linkLabel}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <h3 className="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center">More Projects</h3>
 
           {/* Uniform project catalogue, every card the same size, newest first */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(showAllProjects ? projects.slice(4) : projects.slice(4, 7)).map((project) => (
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            {(showAllProjects ? projects : projects.slice(0, 6)).map((project) => (
               <div key={project.id} className="project-card group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1E1E1E] transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10">
                 <a
                   href={project.url}
@@ -858,7 +776,7 @@ const Index = () => {
                     {/* Frosted-glass title panel */}
                     <div className="absolute inset-x-0 bottom-0 border-t border-white/25 bg-black/45 px-5 py-4 backdrop-blur-md">
                       <div className="flex items-center justify-between gap-3">
-                        <h3 className="text-lg font-bold text-white">{project.title}</h3>
+                        <h3 className="text-base md:text-lg font-bold text-white">{project.title}</h3>
                         {project.year && (
                           <span className="shrink-0 rounded-full border border-white/30 bg-black/30 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-sm">{project.year}</span>
                         )}
@@ -888,14 +806,14 @@ const Index = () => {
           </div>
 
           {/* See more / Show less */}
-          {projects.slice(4).length > 3 && (
+          {projects.length > 6 && (
             <div className="mt-10 text-center">
               <button
                 onClick={() => setShowAllProjects((prev) => !prev)}
                 className="rounded-full border border-blue-500/50 bg-blue-500/10 px-8 py-3 font-medium text-blue-400 transition-colors hover:bg-blue-500 hover:text-white"
                 aria-expanded={showAllProjects}
               >
-                {showAllProjects ? "Show Less" : `See More Projects (${projects.slice(4).length - 3} more)`}
+                {showAllProjects ? "Show Less" : `See More Projects (${projects.length - 6} more)`}
               </button>
             </div>
           )}
@@ -911,14 +829,16 @@ const Index = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            <div className="md:col-span-1">
-              <div className="relative">
-                <img 
-                  src="/assets/profile/main.jpg" 
-                  alt="OLUWAFISAYOMI ADESANYA" 
-                  className="w-full h-auto rounded-xl"
-                />
-                <div className="absolute -bottom-3 -right-3 md:-bottom-4 md:-right-4 bg-blue-500 text-white px-3 md:px-6 py-1 md:py-2 rounded-lg text-sm md:text-base">
+            <div className="md:col-span-1 flex items-center justify-center">
+              <div className="relative w-72 h-72 md:w-[400px] md:h-[400px]">
+                <div className="h-full w-full rounded-full bg-gradient-to-br from-amber-200 via-yellow-500 to-amber-700 p-2 ring-4 ring-amber-500/30">
+                  <img
+                    src="/assets/profile/main.jpg"
+                    alt="OLUWAFISAYOMI ADESANYA"
+                    className="h-full w-full rounded-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-blue-500 text-white px-3 md:px-6 py-1 md:py-2 rounded-lg text-sm md:text-base">
                   Full-Stack Developer
                 </div>
               </div>
@@ -1155,9 +1075,9 @@ const Index = () => {
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-xs md:text-sm uppercase tracking-widest text-gray-400 mb-6">How I Work</h2>
           <p className="text-2xl md:text-4xl font-bold leading-snug">
-            Ship real products. <span className="text-blue-400">Build for real users.</span> Teach what I learn. Quality first, no shortcuts.
+            Ship real products.{" "}<span className="text-blue-400">Build for real users.</span>{" "}Teach what I learn. Quality first, no shortcuts.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12">
+          <div className="grid grid-cols-3 gap-4 md:gap-6 mt-12">
             <div>
               <p className="text-3xl md:text-4xl font-bold text-blue-400">100+</p>
               <p className="text-gray-400 mt-1 text-sm">virtual trainees taught at Ignis Tech</p>

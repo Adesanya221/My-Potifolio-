@@ -1,11 +1,11 @@
-// Certifications page — rebuilt Dec 2026 from the live site's own data
+// Certifications page, rebuilt Dec 2026 from the live site's own data
 // (my-potifolio-95cf0.web.app/certifications), so the GitHub repo now
 // matches what visitors already see live.
 //
 // Note: the live site shows each certificate with an image, but every one
 // of those images is broken on the live site (the files were never
 // deployed). These cards are text-only on purpose, with the credential
-// link instead — no broken images.
+// link instead, no broken images.
 // Two entries look like duplicates on the live site (IBM Front-End
 // Developer twice, Developing Front-End Apps with React twice); both
 // are kept here exactly as live, so nothing is silently dropped.
@@ -94,7 +94,7 @@ const Certifications = () => {
         <a href="/" className="text-blue-400 hover:underline text-sm md:text-base">← Back to Home</a>
         <h1 className="text-2xl md:text-4xl font-bold mt-4 mb-2">Certifications</h1>
         <p className="text-gray-300 mb-6 md:mb-8 text-sm md:text-base">
-          Certificates earned along the way — each one links to its credential.
+          Certificates earned along the way, each one links to its credential.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

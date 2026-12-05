@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-// Roadmap page — rebuilt Dec 2026 from the live site's own data
+// Roadmap page, rebuilt Dec 2026 from the live site's own data
 // (my-potifolio-95cf0.web.app/roadmap), so the GitHub repo now matches
 // what visitors already see live. Content is Fisayo's own record.
 
@@ -132,7 +132,7 @@ const Roadmap = () => {
         <a href="/" className="text-blue-400 hover:underline text-sm md:text-base">← Back to Home</a>
         <h1 className="text-2xl md:text-4xl font-bold mt-4 mb-2">My Professional Roadmap</h1>
         <p className="text-gray-300 mb-6 md:mb-8 text-sm md:text-base">
-          The path so far — work, education, and the skills built along the way.
+          The path so far, work, education, and the skills built along the way.
         </p>
 
         <div className="flex mb-8 gap-2 md:gap-4 border-b border-gray-800 pb-3 md:pb-4">
